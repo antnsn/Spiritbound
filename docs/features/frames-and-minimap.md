@@ -32,7 +32,7 @@ Minimap addons such as EllesmereUI, SexyMap, ElvUI, MinimapButtonBag and broker 
 
 ## How to use it
 
-1. Type `/spirit unlock`, Shift-click the minimap button, or click **Unlock frames** at the bottom of the `/spirit` window.
+1. Type `/spirit unlock`, Shift-click the minimap button, or click **Unlock frames** at the bottom of the `/spirit` window. The window steps aside while you drag and comes back when you lock.
 2. Drag frames into place. Scroll on a frame to resize it.
 3. Click **Lock** on the bar at the top, or type `/spirit lock`.
 4. Made a mess? `/spirit reset` (or **Reset positions** in `/spirit`) puts everything back.
