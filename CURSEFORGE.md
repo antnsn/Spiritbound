@@ -65,6 +65,10 @@ Spiritbound is one of the Bound addons, one per class, built on the same core: L
 
 ## Changelog
 <!-- changelog:start -->
+### 0.2.1 beta 1
+
+- **Unlock frames** in the options window steps the window aside so you can drag the frames; locking them brings it back. From LibBound.
+
 ### 0.2.0
 
 - **The Dispel frame stays out of the way**: it only shows in combat, or when someone has a debuff you can remove (not in town while nobody needs it). Untick **Only in combat or when someone needs it** on the Dispel page to keep it up.
