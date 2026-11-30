@@ -4,7 +4,7 @@ if ns.disabled then return end
 
 ns.Help = {
 	fortitude = "Power Word: Fortitude gives more Stamina, so more health. Keep it on yourself, and on your friends too.",
-	innerFire = "Inner Fire gives you armor and attack power for a while. Keep it up, especially when you're hit.",
+	innerFire = "Inner Fire gives you armor for 10 minutes or until 20 hits have used up its charges. Keep it up, especially when you're hit.",
 	divineSpirit = "Divine Spirit gives more Spirit, so your mana comes back faster between fights.",
 	shadowProtection = "Shadow Protection reduces shadow damage. Worth it in fights against shadow casters.",
 	candles = "Prayer of Fortitude buffs your whole group at once and uses a candle (Holy Candle, later Sacred Candle), sold by reagent vendors.",
