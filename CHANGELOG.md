@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.2
 
 - Option descriptions that wrap to a third line no longer run into the switch below. From LibBound.
 - **Inner Fire**'s explanation is right now: armor for 10 minutes or 20 hits (no attack power).
