@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.3
 
+- **Divine Spirit is trained at level 30 on Forever**, not a talent: the texts say so.
 - **/spirit procs** prints what the proc watches set up, for bug reports. From LibBound.
 
 ## 0.2.2

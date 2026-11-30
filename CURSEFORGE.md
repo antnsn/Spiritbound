@@ -13,7 +13,7 @@ Spiritbound keeps your priest buffs up and your reagents stocked: a card when Fo
 Spell IDs come from Classic. If something doesn't work on Forever, tell us on CurseForge or GitHub.
 
 ## Buffs
-- **Power Word: Fortitude, Inner Fire, Divine Spirit** (talent) and **Shadow Protection** (when you turn it on): a card when one is missing or about to run out. Click it to cast.
+- **Power Word: Fortitude, Inner Fire, Divine Spirit** (level 30) and **Shadow Protection** (when you turn it on): a card when one is missing or about to run out. Click it to cast.
 - A **Prayer** from another priest counts, so you don't overwrite it.
 
 ![The buff cards, the reagents card and the group card](https://antnsn.github.io/Spiritbound/screenshots/cards.png)
@@ -66,6 +66,11 @@ Spiritbound is one of the Bound addons, one per class, built on the same core: L
 
 ## Changelog
 <!-- changelog:start -->
+### 0.2.3
+
+- **Divine Spirit is trained at level 30 on Forever**, not a talent: the texts say so.
+- **/spirit procs** prints what the proc watches set up, for bug reports. From LibBound.
+
 ### 0.2.2
 
 - Option descriptions that wrap to a third line no longer run into the switch below. From LibBound.

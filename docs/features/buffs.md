@@ -26,7 +26,7 @@ For each one:
 - **Gone.** When the buff is missing, the card shows **Missing: click to cast**, faded. Once, out of combat and while you are alive, a message says `Inner Fire is gone, rebuff`.
 - **Click to cast.** Out of combat, click the card and Spiritbound casts the highest rank you know on yourself.
 - **Group versions count.** A Prayer of Fortitude from another priest counts as Fortitude, so the card doesn't ask you to overwrite it. The same goes for Prayer of Spirit and Prayer of Shadow Protection.
-- **Not learned, not shown.** A buff you don't know yet never shows a card or a warning. Divine Spirit is a Discipline talent, so its card only appears once you have the talent.
+- **Not learned, not shown.** A buff you don't know yet never shows a card or a warning. On Forever Divine Spirit is trained at level 30 (a talent in Classic), so its card appears once you have learned it.
 
 The card goes away as soon as the buff is back.
 

@@ -21,7 +21,7 @@ Spell IDs come from Classic. If something doesn't work on Forever, tell us.
 
 ## Why Spiritbound exists
 
-A priest keeps a few long buffs up all the time: Power Word: Fortitude, Inner Fire, Divine Spirit if you have the talent, and Shadow Protection for some fights. Each lasts long enough to forget. Prayer of Fortitude needs candles and Levitate needs feathers, and both run out at the wrong moment.
+A priest keeps a few long buffs up all the time: Power Word: Fortitude, Inner Fire, Divine Spirit from level 30, and Shadow Protection for some fights. Each lasts long enough to forget. Prayer of Fortitude needs candles and Levitate needs feathers, and both run out at the wrong moment.
 
 Spiritbound watches all of that. It shows a card when a buff is missing or about to run out, and you click the card to cast it. It warns you before your candles or feathers run out. One key buffs your group. It only loads on priests.
 

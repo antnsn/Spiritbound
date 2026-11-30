@@ -1,4 +1,4 @@
--- Self-buff cards (LibBound buff timers): Power Word: Fortitude, Inner Fire, Divine Spirit (talent)
+-- Self-buff cards (LibBound buff timers): Power Word: Fortitude, Inner Fire, Divine Spirit (trained at 30 on Forever)
 -- and Shadow Protection (off by default). The group version on you (Prayer of ...) counts. Click
 -- a card to cast (out of combat). Nothing shows while the spell isn't learned.
 local _, ns = ...
