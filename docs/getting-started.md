@@ -41,7 +41,7 @@ The screenshots on this site show the Blizzard skin. The default skin, Spirit, i
 
 Play as usual. When one of your buffs has 2 minutes left, or is gone, a card shows up. Click it out of combat and Spiritbound casts the buff on you. See [Buffs](features/buffs.html).
 
-A buff you haven't learned yet never shows a card. Divine Spirit is a Discipline talent, so it only appears once you have it.
+A buff you haven't learned yet never shows a card. Divine Spirit is trained at level 30 on Forever, so it only appears once you have learned it.
 
 ## 4. Pick a buff key
 
