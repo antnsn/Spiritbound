@@ -50,3 +50,9 @@ That is on purpose. Only Well Fed says so when it drops. Turn on **Keep followin
 
 **Nothing shows for a few seconds after a loading screen.**
 Spiritbound waits about 5 seconds after you enter the world before it trusts your buff list.
+
+## Riding and in town
+
+On the **Skin** page, under **General**: **Hide buff cards while mounted** and **Hide them in
+cities and inns** (both off by default). While one applies, every buff card and its warnings
+wait; a warning that was due comes when you get off or leave town.
