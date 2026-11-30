@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.2.1
 
 - **Hide buff cards while mounted** and **in cities and inns** (Skin page, General; both off by default): the buff cards and their warnings wait until you get off or leave town. From LibBound.
+- Also from 0.2.1 beta 1 below: **Unlock frames** in the options window steps the window aside while you drag.
 
 ## 0.2.1 beta 1
 
