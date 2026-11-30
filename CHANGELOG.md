@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **/spirit procs** prints what the proc watches set up, for bug reports. From LibBound.
+
 ## 0.2.2
 
 - Option descriptions that wrap to a third line no longer run into the switch below. From LibBound.
