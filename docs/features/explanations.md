@@ -23,7 +23,7 @@ The texts:
 | Where | Explanation |
 | --- | --- |
 | Power Word: Fortitude card | Power Word: Fortitude gives more Stamina, so more health. Keep it on yourself, and on your friends too. |
-| Inner Fire card | Inner Fire gives you armor and attack power for a while. Keep it up, especially when you're hit. |
+| Inner Fire card | Inner Fire gives you armor for 10 minutes or until 20 hits have used up its charges. Keep it up, especially when you're hit. |
 | Divine Spirit card | Divine Spirit gives more Spirit, so your mana comes back faster between fights. |
 | Shadow Protection card | Shadow Protection reduces shadow damage. Worth it in fights against shadow casters. |
 | Reagents card | Prayer of Fortitude buffs your whole group at once and uses a candle (Holy Candle, later Sacred Candle), sold by reagent vendors. Levitate lets you float and fall slowly. It uses a Light Feather, sold by reagent vendors. |

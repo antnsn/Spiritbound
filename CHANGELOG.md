@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Option descriptions that wrap to a third line no longer run into the switch below. From LibBound.
+- **Inner Fire**'s explanation is right now: armor for 10 minutes or 20 hits (no attack power).
+
 ## 0.2.1
 
 - **Hide buff cards while mounted** and **in cities and inns** (Skin page, General; both off by default): the buff cards and their warnings wait until you get off or leave town. From LibBound.
