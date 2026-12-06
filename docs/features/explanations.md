@@ -32,6 +32,10 @@ The texts:
 | Levitate (travel panel) | Levitate lets you (or a friend) walk on water and fall slowly for 2 minutes. Uses a Light Feather. |
 | Hearthstone (travel panel) | Your Hearthstone takes you back to the inn you set it to. Talk to an innkeeper to change it. |
 
+### Dismiss a card
+
+Right-click a card to make it go away until the problem is fixed. It stays away through a fight, a ride or a trip through town; once the problem is fixed (the buff is back up, for example), the dismissal is over and the card comes back the next time it is needed. A right-click never casts. Left clicks on a card still cast where the card casts, and otherwise go through to whatever is behind it. `/spirit unlock` shows dismissed cards too, so you can place them.
+
 ## How to use it
 
 Hover over a card or a row. That's all.
