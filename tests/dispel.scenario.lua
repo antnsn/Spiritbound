@@ -27,10 +27,10 @@ if m == "none" then
 end
 wb.check(row ~= nil and row.data ~= nil, "the afflicted member gets a row")
 wb.expect("on them", row:GetAttribute("unit"), "party1")
-wb.expect("left click: Dispel Magic", row:GetAttribute("spell1"), "Dispel Magic")
-wb.expect("right click: " .. (m == "abolish" and "Abolish Disease" or "Cure Disease"), row:GetAttribute("spell2"),
+wb.expect("left click: Dispel Magic", row:GetAttribute("lb-spell1"), "Dispel Magic")
+wb.expect("right click: " .. (m == "abolish" and "Abolish Disease" or "Cure Disease"), row:GetAttribute("lb-spell2"),
 	m == "abolish" and "Abolish Disease" or "Cure Disease")
-wb.expect("both as spells", row:GetAttribute("type2"), "spell")
+wb.expect("both as macros", row:GetAttribute("type2"), "macro")
 wb.check(row.data.names[1]:find((m == "disease" or m == "abolish") and "right%-click" or "Magic, click") ~= nil, "the tooltip says which click: " .. row.data.names[1])
 
 if m == "keys" then
