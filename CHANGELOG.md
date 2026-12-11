@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Your DoTs on the target, with timers** (**DoTs** page): a bar per debuff, or a timeline across or up where each icon slides toward now. The game draws the timers, so they keep running in dungeon fights where addons can't read the target's debuffs. A debuff you haven't put on shows dim; the last 3 seconds pulse. From LibBound 81-82.
+
 ## 0.3.0
 
 - **The dispel frame's background and border can be turned off** (option **Background and border**). The class outlines are thicker and the cells sit further apart. From LibBound 76.

@@ -17,5 +17,6 @@ Help.lua
 Buffs.lua
 Reagents.lua
 Dispel.lua
+Dots.lua
 Travel.lua
 Options.lua
