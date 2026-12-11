@@ -1,0 +1,56 @@
+--@moods: shown forever load listed
+-- Your DoTs on the target (Dots.lua, LibBound DotWatch)
+local T = dofile(wb.dir .. "/tests/_priest.lua")
+local m = wb.mood
+T.priest({ 1243 })
+local s = wb.state
+s.spells[589] = "Shadow Word: Pain"
+s.target = { name = "Defias Thug", enemy = true, guid = "Creature-0-1-1-1-100-1" }
+if m == "load" then s.inCombat = true end -- the build waits, so the add-on loader can be watched
+wb.login()
+wb.advance(1)
+local ns = wb.ns
+local name = "SpiritboundDots"
+local function keys()
+	local out = {}
+	for _, slot in ipairs(ns.DotSlots()) do out[#out + 1] = slot.key end
+	return table.concat(out, ",")
+end
+
+if m == "shown" then
+	wb.combat(true); wb.advance(0.5)
+	wb.check(wb.shown(name) and wb.frame(name):GetAlpha() > 0, "in combat with a hostile target: shown")
+	wb.expect("only what you know: Shadow Word: Pain", keys(), "swp")
+elseif m == "forever" then
+	-- a Forever spell: no ID in the list; the spellbook names it and gives its icon
+	s.spells[1234567] = { name = "Vampiric Touch", icon = 999 }
+	rawset(wb.G, "C_SpellBook", {
+		GetNumSpellBookSkillLines = function() return 1 end,
+		GetSpellBookSkillLineInfo = function() return { itemIndexOffset = 0, numSpellBookItems = 1 } end,
+		GetSpellBookItemInfo = function() return { spellID = 1234567 } end,
+		GetSpellBookItemName = function() return "Vampiric Touch" end,
+	})
+	wb.fire("SPELLS_CHANGED"); wb.advance(0.3)
+	wb.expect("found in the spellbook: shown", keys(), "swp,vt")
+	local vt = ns.DotSlots()[2]
+	wb.expect("with the spell's own icon", vt.iconTex:GetTexture(), 999)
+elseif m == "load" then
+	local loaded
+	rawset(wb.G, "C_AddOns", setmetatable({ IsAddOnLoaded = function() return false end,
+		LoadAddOn = function(n) loaded = n end }, { __index = wb.G.C_AddOns }))
+	wb.combat(false); wb.advance(0.5)
+	wb.expect("the game's aura container add-on is loaded first (no proc watch here)", loaded, "Blizzard_AuraContainer")
+elseif m == "listed" then
+	-- an entry without an icon whose ID is already in the list: the spellbook gives it one too
+	local swp = ns.dotWatch.slots[1]
+	swp.members[1].icon = nil
+	s.spells[589] = { name = "Shadow Word: Pain", icon = 777 }
+	rawset(wb.G, "C_SpellBook", {
+		GetNumSpellBookSkillLines = function() return 1 end,
+		GetSpellBookSkillLineInfo = function() return { itemIndexOffset = 0, numSpellBookItems = 1 } end,
+		GetSpellBookItemInfo = function() return { spellID = 589 } end,
+		GetSpellBookItemName = function() return "Shadow Word: Pain" end,
+	})
+	wb.fire("SPELLS_CHANGED"); wb.advance(0.3)
+	wb.expect("the spell's icon", swp.iconTex:GetTexture(), 777)
+end
