@@ -1,4 +1,4 @@
---@moods: shown forever load listed
+--@moods: shown forever load listed scale
 -- Your DoTs on the target (Dots.lua, LibBound DotWatch)
 local T = dofile(wb.dir .. "/tests/_priest.lua")
 local m = wb.mood
@@ -7,7 +7,8 @@ local s = wb.state
 s.spells[589] = "Shadow Word: Pain"
 s.target = { name = "Defias Thug", enemy = true, guid = "Creature-0-1-1-1-100-1" }
 if m == "load" then s.inCombat = true end -- the build waits, so the add-on loader can be watched
-wb.login()
+if m == "scale" then s.spells[15286] = "Vampiric Embrace" end
+wb.login(m == "scale" and { saved = { SpiritboundDB = { dotLook = "timelineV" } } } or nil)
 wb.advance(1)
 local ns = wb.ns
 local name = "SpiritboundDots"
@@ -53,4 +54,12 @@ elseif m == "listed" then
 	})
 	wb.fire("SPELLS_CHANGED"); wb.advance(0.3)
 	wb.expect("the spell's icon", swp.iconTex:GetTexture(), 777)
+elseif m == "scale" then
+	-- the timeline fits what you use (LibBound 91): a 60 s Vampiric Embrace you haven't cast doesn't stretch it
+	wb.expect("nothing cast: the DoTs up to 30 s (Shadow Word: Pain, 18 s)", ns.dotWatch.scaleSec, 20)
+	wb.fire("UNIT_SPELLCAST_SENT", "player", "Defias Thug", "cast-1", 15286)
+	wb.fire("UNIT_SPELLCAST_SUCCEEDED", "player", "cast-1", 15286); wb.advance(0.3)
+	wb.expect("Vampiric Embrace cast out of combat: it grows to fit it", ns.dotWatch.scaleSec, 60)
+	wb.advance(301); wb.fire("PLAYER_REGEN_ENABLED"); wb.advance(0.3)
+	wb.expect("five minutes on: back to the short ones", ns.dotWatch.scaleSec, 20)
 end
