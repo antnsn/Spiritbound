@@ -1,4 +1,4 @@
---@moods: shown forever load listed scale
+--@moods: shown forever load listed scale others
 -- Your DoTs on the target (Dots.lua, LibBound DotWatch)
 local T = dofile(wb.dir .. "/tests/_priest.lua")
 local m = wb.mood
@@ -62,4 +62,49 @@ elseif m == "scale" then
 	wb.expect("Vampiric Embrace cast out of combat: it grows to fit it", ns.dotWatch.scaleSec, 60)
 	wb.advance(301); wb.fire("PLAYER_REGEN_ENABLED"); wb.advance(0.3)
 	wb.expect("five minutes on: back to the short ones", ns.dotWatch.scaleSec, 20)
+elseif m == "others" then
+	-- your other mobs (LibBound 92): a block per mob with a DoT that isn't your target
+	local name = "SpiritboundDotOthers"
+	local function others() return wb.shown(name) end
+	wb.combat(true); wb.advance(0.3)
+	wb.fire("UNIT_SPELLCAST_SENT", "player", "Defias Thug", "cast-1", 589)
+	wb.fire("UNIT_SPELLCAST_SUCCEEDED", "player", "cast-1", 589); wb.advance(0.3)
+	wb.check(not others(), "on your target only: nothing in the other frame")
+	s.target = { name = "Defias Pillager", enemy = true, guid = "Creature-0-1-1-1-101-2" }
+	wb.fire("PLAYER_TARGET_CHANGED"); wb.advance(0.3)
+	wb.check(others(), "another target: the first mob shows in the other frame")
+	local b = ns.dotWatch.others.blocks[1]
+	wb.expect("named", b.name:GetText(), "Defias Thug")
+	wb.check(b.rows[1]:IsShown() and b.rows[1].label:GetText() == "Shadow Word: Pain", "with its Shadow Word: Pain")
+	local _, max = b.rows[1]:GetMinMaxValues()
+	wb.expect("counting down from 18 s", max, 18)
+	wb.advance(18.5)
+	wb.check(not others(), "the timer ran out: gone")
+	-- dies while you look at it on its nameplate... here: as the target again, dead
+	wb.fire("UNIT_SPELLCAST_SENT", "player", "Defias Pillager", "cast-2", 589)
+	wb.fire("UNIT_SPELLCAST_SUCCEEDED", "player", "cast-2", 589)
+	s.target = { name = "Defias Thug", enemy = true, guid = "Creature-0-1-1-1-100-1" }
+	wb.fire("PLAYER_TARGET_CHANGED"); wb.advance(0.3)
+	wb.check(others(), "the Pillager shows")
+	s.target = { name = "Defias Pillager", enemy = true, guid = "Creature-0-1-1-1-101-2", dead = true }
+	wb.fire("PLAYER_TARGET_CHANGED"); wb.advance(0.5)
+	s.target = { name = "Defias Thug", enemy = true, guid = "Creature-0-1-1-1-100-1" }
+	wb.fire("PLAYER_TARGET_CHANGED"); wb.advance(0.3)
+	wb.check(not others(), "seen dead: gone")
+	wb.fire("UNIT_SPELLCAST_SENT", "player", "Defias Thug", "cast-3", 589)
+	wb.fire("UNIT_SPELLCAST_SUCCEEDED", "player", "cast-3", 589)
+	s.target = { name = "Defias Pillager", enemy = true, guid = "Creature-0-1-1-1-101-2" }
+	wb.fire("PLAYER_TARGET_CHANGED"); wb.advance(0.3)
+	wb.check(others(), "shown again")
+	wb.combat(false); wb.advance(0.3)
+	wb.check(not others(), "the fight ends: cleared")
+	-- dungeon: the target's GUID is hidden, so nothing is kept for other mobs
+	wb.combat(true)
+	s.target = { name = "Defias Thug", enemy = true, guid = wb.secret and wb.secret("Creature-0-1-1-1-100-1") or nil }
+	wb.fire("PLAYER_TARGET_CHANGED")
+	wb.fire("UNIT_SPELLCAST_SENT", "player", "Defias Thug", "cast-4", 589)
+	wb.fire("UNIT_SPELLCAST_SUCCEEDED", "player", "cast-4", 589)
+	s.target = { name = "Defias Pillager", enemy = true, guid = "Creature-0-1-1-1-101-2" }
+	wb.fire("PLAYER_TARGET_CHANGED"); wb.advance(0.3)
+	wb.check(not others(), "a hidden mob isn't kept")
 end
