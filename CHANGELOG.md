@@ -5,6 +5,8 @@
 - **Your DoTs on the target, with timers** (**DoTs** page): a bar per debuff, or a timeline across or up where each icon slides toward now. The game draws the timers, so they keep running in dungeon fights where addons can't read the target's debuffs. A debuff you haven't put on shows dim; the last 3 seconds pulse. From LibBound 81-82.
 - **Vampiric Embrace has a DoT timer too** (60 s), next to Shadow Word: Pain and Devouring Plague.
 - **Neater DoT bars.** Each DoT has its own colour on a flat bar, the seconds are a short number ("12"), and a long name stops before them instead of running into them. From LibBound 85.
+- **A cleaner timeline.** Each DoT has its own lane with a thin tail, a quiet ruler on one side, and the strip fits the DoTs you have cast lately (a 60 s Vampiric Embrace you aren't using no longer stretches it). From LibBound 86-91.
+- **A small dispel box when you're alone.** With one or two players the box hugs the cells and drops its title, as Decursive's. From LibBound 90.
 
 ## 0.3.0
 
