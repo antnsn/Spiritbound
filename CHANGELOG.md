@@ -7,6 +7,7 @@
 - **Neater DoT bars.** Each DoT has its own colour on a flat bar, the seconds are a short number ("12"), and a long name stops before them instead of running into them. From LibBound 85.
 - **A cleaner timeline.** Each DoT has its own lane with a thin tail, a quiet ruler on one side, and the strip fits the DoTs you have cast lately (a 60 s Vampiric Embrace you aren't using no longer stretches it). From LibBound 86-91.
 - **A small dispel box when you're alone.** With one or two players the box hugs the cells and drops its title, as Decursive's. From LibBound 90.
+- **Your other mobs.** A new frame lists every other mob you have put a DoT on, with a timer per DoT, like DoTimer. Outdoors for now (in dungeons the game hides which mob is which). Move it with the other frames; turn it off on the **DoTs** page. From LibBound 92.
 
 ## 0.3.0
 
