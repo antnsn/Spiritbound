@@ -15,6 +15,7 @@ Bound.InstallDotWatch(ns, {
 	{ key = "embrace", name = "Vampiric Embrace", icon = 136230, duration = 60, color = { 0.80, 0.22, 0.28 },
 		ids = { 15286 } },
 	{ key = "void", name = "Void Plague", duration = 24, color = { 0.25, 0.65, 0.60 }, ids = {} },
-	{ key = "hex", name = "Hex of Weakness", icon = 136150, duration = 120, color = { 0.70, 0.55, 0.30 },
+	-- a Troll racial on Forever: only when you know it (IsPlayerSpell, or found by name in the spellbook)
+	{ key = "hex", name = "Hex of Weakness", icon = 136150, duration = 120, color = { 0.70, 0.55, 0.30 }, talent = 9035,
 		ids = { 9035, 19281, 19282, 19283, 19284, 19285 } },
 })
