@@ -19,4 +19,5 @@ Reagents.lua
 Dispel.lua
 Dots.lua
 Travel.lua
+Stats.lua
 Options.lua
