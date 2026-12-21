@@ -69,6 +69,20 @@ Spiritbound is one of the Bound addons, one per class, built on the same core: L
 
 ## Changelog
 <!-- changelog:start -->
+### 0.4.0
+
+- **Stats beside the character sheet** (new **Stats** page): a panel on the right of the character sheet with the stats your spec gears for (healing, Intellect, mana per 5 s, Spirit and spell crit for Discipline and Holy; spell hit, Shadow spell power, spell crit and Intellect for Shadow). It picks the spec from your talent points; on the page you can pick another, and tick any row on or off. Hit reads `5.0% / 8%`: what you have and the cap, green once you reach it (the caps are settings). The first switch on the page, or `/spirit stats`, turns the whole panel off. From LibBound 94.
+- **Your DoTs on the target, with timers** (**DoTs** page): a bar per debuff. The game draws the timers, so they keep running in dungeon fights where addons can't read the target's debuffs. A debuff you haven't put on shows dim; the last 3 seconds pulse. From LibBound 81-82.
+- **Vampiric Embrace has a DoT timer too** (60 s), next to Shadow Word: Pain and Devouring Plague.
+- **Neater DoT bars.** Each DoT has its own colour on a flat bar, the seconds are a short number ("12"), and a long name stops before them instead of running into them. From LibBound 85.
+- **A small dispel box when you're alone.** With one or two players the box hugs the cells and drops its title, as Decursive's. From LibBound 90.
+- **Your other mobs.** A new frame lists every other mob you have put a DoT on, with a timer per DoT, like DoTimer. Outdoors for now (in dungeons the game hides which mob is which). Move it with the other frames; turn it off on the **DoTs** page. From LibBound 92.
+- **Every mob you DoT in one frame, your target framed.** The mobs frame now lists your current target too, with a frame round its block, and shows a mob's raid mark and "focus" next to its name. Where Forever hides which mob is which (dungeons), it follows mobs by their nameplates: turn on enemy nameplates (V). Before, a hidden ID left the frame empty. `/spirit dots` says for each DoT cast whether it was listed and why. From LibBound 93.
+- **A right-click no longer minimizes the DoT frames.** Turn on **Can be minimized** on the **DoTs** page if you want it; with it off, one already minimized comes back. From LibBound 93.
+- **A tidier DoTs page.** The switch per debuff sits two to a row, only for debuffs you know, and the page no longer runs past its bottom. From LibBound 93.
+- **Hex of Weakness only for Troll priests.** It showed for every priest. It now shows only when you know it.
+- **Options pages fit.** The Camp page's Enchanted Lute switch fits on one line. From LibBound 93.
+
 ### 0.3.0
 
 - **The dispel frame's background and border can be turned off** (option **Background and border**). The class outlines are thicker and the cells sit further apart. From LibBound 76.
