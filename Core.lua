@@ -13,6 +13,7 @@ ns.DATA = {
 	prayerSpirit = { 27681 },
 	shadowProtection = { 976, 10957, 10958 },
 	prayerShadow = { 27683 },
+	shadowform = 15473, -- a talent
 	levitate = 1706,
 	dispelMagic = { 527, 988 },
 	cureDisease = { 528, 552 }, -- Cure Disease, then Abolish Disease once known
@@ -32,6 +33,7 @@ end
 local defaults = {
 	skin = "spirit",
 	candles = true, candleLow = 5, prayerMin = 3, groupCard = true, feathers = true, featherLow = 3,
+	shadowform = true, shadowformPoint = { "CENTER", "UIParent", "CENTER", -250, -40 },
 	rgPoint = { "CENTER", "UIParent", "CENTER", 250, 200 },
 	travel = true,
 	wrPoint = { "CENTER", "UIParent", "CENTER", 0, 320 },
@@ -57,7 +59,7 @@ defaults.shadowProtection = false -- only when you want it (shadow damage fights
 -- The emblem follows the spec: the shadow hood once a shadow talent spell is known (Shadowform,
 -- Vampiric Embrace, Mind Flay, Silence), else the holy one. LibBound asks on login and
 -- SPELLS_CHANGED and swaps the logo, minimap icon and crest ("...Shadow" files in Media).
-local SHADOW_TALENTS = { 15473, 15286, 15407, 15487 }
+local SHADOW_TALENTS = { ns.DATA.shadowform, 15286, 15407, 15487 }
 function ns.EmblemVariant()
 	for _, id in ipairs(SHADOW_TALENTS) do
 		local ok, known = pcall(IsPlayerSpell, id)

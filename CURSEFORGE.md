@@ -14,6 +14,7 @@ Spell IDs come from Classic. If something doesn't work on Forever, tell us on Cu
 
 ## Buffs
 - **Power Word: Fortitude, Inner Fire, Divine Spirit** (level 30) and **Shadow Protection** (when you turn it on): a card when one is missing or about to run out. Click it to cast.
+- **Shadowform**: a card when you have the talent and are not in the form. Click it out of combat to go in.
 - A **Prayer** from another priest counts, so you don't overwrite it.
 - Per buff: show it **always, only in a group, or not in a raid**, and **how early the warning comes**, from 30 seconds to 5 minutes.
 

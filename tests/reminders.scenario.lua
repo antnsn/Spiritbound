@@ -65,6 +65,6 @@ elseif m == "assigned" then
 	wb.advance(1)
 	wb.check((btn:GetAttribute("macrotext") or ""):find("Power Word: Fortitude", 1, true), "assigned to you: it does")
 elseif m == "page" then
-	R.Rows(ns, { "Power Word: Fortitude", "Inner Fire", "Divine Spirit", "Shadow Protection", "Well-Rested", "Well Fed", "Camp Benefits" })
+	R.Rows(ns, { "Power Word: Fortitude", "Inner Fire", "Divine Spirit", "Shadow Protection", "Shadowform", "Well-Rested", "Well Fed", "Camp Benefits" })
 	R.Sliders(ns, { "Power Word: Fortitude", "Inner Fire", "Divine Spirit", "Shadow Protection" }, "Warning time")
 end

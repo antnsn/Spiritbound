@@ -27,7 +27,7 @@ Spiritbound watches all of that. It shows a card when a buff is missing or about
 
 ## What it does
 
-- **Buff cards.** A card when Fortitude, Inner Fire, Divine Spirit or Shadow Protection is missing or running out. Click it to cast. A Prayer from another priest counts. [More](features/buffs.html)
+- **Buff cards.** A card when Fortitude, Inner Fire, Divine Spirit or Shadow Protection is missing or running out. Click it to cast. A Prayer from another priest counts. Shadowform gets one too, when you have the talent and are not in the form. [More](features/buffs.html)
 - **Buff key.** Out of combat, each press casts what a card asks for, then Fortitude, Divine Spirit and Shadow Protection on the next group member who is missing it. [More](features/buff-key.html)
 - **Reagents.** A card when Holy or Sacred Candles or Light Feathers run low. [More](features/reagents.html)
 - **Travel panel.** Press Escape: Levitate and your Hearthstone sit beside the game menu. [More](features/travel.html)

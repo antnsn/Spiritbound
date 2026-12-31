@@ -11,7 +11,7 @@ Full guide with screenshots: https://antnsn.github.io/Spiritbound/
 
 - **Buffs**: a card when Power Word: Fortitude, Inner Fire, Divine Spirit (talent) or Shadow
   Protection (if you want it) is missing or running out. Click it to cast. A Prayer from another
-  priest counts.
+  priest counts. Shadowform too: a card when you have the talent and are not in the form.
 - **Reagents**: says when candles for Prayer of Fortitude or Light Feathers for Levitate run low.
 - **Travel**: press Escape, and beside the game menu you get Levitate and your Hearthstone.
 - **Buff key** (Extras page): out of combat, each press casts the next thing a card asks for, then Fortitude, Divine Spirit and Shadow Protection (when on) on the next group member in range who is missing them. In combat it casts your own buffs on you, one per press. With a candle and 3 or more in one group missing a buff, the Prayer version instead.

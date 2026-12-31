@@ -38,6 +38,7 @@ In a fight each press casts one of your own buffs on you: Inner Fire, Power Word
 - After the last buff it starts again from the first. After the fight it starts from the first too.
 - A buff's card goes away when the key casts it, and comes back after the fight if the buff is not there.
 - A buff with **Show** off is left out.
+- It never casts Shadowform itself, in a fight or out of one: that card is for clicking.
 - It works in Shadowform too: on Forever the form lets you cast these buffs and stays on.
 - When all were up before the fight, Inner Fire comes first: its 20 charges are what a fight uses up.
 

@@ -2,8 +2,9 @@
 
 ## Unreleased
 
+- **Shadowform reminder.** A card when you have the Shadowform talent and are not in the form, in combat too. Out of combat, click it to go into the form. The buff key leaves Shadowform alone. **Show** on the **Buffs** page turns it off; the **Reminders** page has its **Show when** choice. The Buffs page is a little tighter to make room for it.
 - **Buff key in combat.** In a fight the key did nothing. Now each press casts one of your own buffs on you: Inner Fire, Power Word: Fortitude, Divine Spirit and Shadow Protection (the ones with **Show** on). The buffs that were missing before the fight come first. A buff's card goes away when the cast lands. It works in Shadowform too. From LibBound 97.
-- **Show when, per reminder** (new **Reminders** page): **Always** (default), **Only in a group** (party or raid) or **Hide in raid**. While it says no there is no card, no warning, and the buff key skips it. For Power Word: Fortitude, Inner Fire, Divine Spirit, Shadow Protection, Well-Rested, Well Fed and Camp Benefits. From LibBound 98.
+- **Show when, per reminder** (new **Reminders** page): **Always** (default), **Only in a group** (party or raid) or **Hide in raid**. While it says no there is no card, no warning, and the buff key skips it. For Power Word: Fortitude, Inner Fire, Divine Spirit, Shadow Protection, Shadowform, Well-Rested, Well Fed and Camp Benefits. From LibBound 98.
 - **Warn with time left** (new **Warning time** page): a slider for each priest buff, 0.5 (30 seconds) to 5 minutes. It was fixed at 2 min, which is still the default. From LibBound 98.
 
 ## 0.4.0
