@@ -1,12 +1,18 @@
---@moods: self group groupbuffed far dead shadowoff nothing bind combat unreadable low
+--@moods: self group groupbuffed far dead shadowoff nothing bind combat combatoff combatnofire combatall combatorder combatnone unreadable low
 -- the buff key (LibBound): each press casts the next thing needed: the top card's spell (your own
 -- buffs), else a group buff on the next party member in range who is missing it
 local T = dofile(wb.dir .. "/tests/_priest.lua")
 local m = wb.mood
-T.priest(m == "low" and { 1243, 1244, 1245, 2791, 10937, 10938, 588 } or { 1243, 588 }) -- Fortitude (all ranks for "low"), Inner Fire
+local ALL = { 1243, 588, 14752, 976 } -- Fortitude, Inner Fire, Divine Spirit, Shadow Protection (off by default)
+T.priest(m == "low" and { 1243, 1244, 1245, 2791, 10937, 10938, 588 } or m == "combatnofire" and { 1243 }
+	or (m == "combatall" or m == "combatorder") and ALL
+	or { 1243, 588 }) -- Fortitude (all ranks for "low"), Inner Fire (not yet for "combatnofire")
 local s = wb.state
 local function aura(name) return { name = name, spellId = 1, duration = 1800, expirationTime = 9999999, sourceUnit = "player" } end
-if m ~= "self" then s.auras.player = { aura("Power Word: Fortitude"), aura("Inner Fire") } end
+if m == "combatnofire" then s.auras.player = { aura("Power Word: Fortitude") }
+elseif m == "combatall" then s.auras.player = { aura("Power Word: Fortitude"), aura("Inner Fire"), aura("Divine Spirit") }
+elseif m == "combatorder" then s.auras.player = { aura("Power Word: Fortitude"), aura("Inner Fire") } -- no Divine Spirit
+elseif m ~= "self" then s.auras.player = { aura("Power Word: Fortitude"), aura("Inner Fire") } end
 wb.login()
 local G = wb.G
 local bound = {}
@@ -52,8 +58,45 @@ elseif m == "combat" then
 	wb.join({ { unit = "party1", name = "Friend", classFile = "WARRIOR" } })
 	wb.combat(true)
 	wb.advance(2)
-	wb.expect("the macro doesn't change in combat", key:GetAttribute("macrotext"), macro)
-	wb.check(key:GetAttribute("type") ~= "macro", "and the key casts nothing in combat (a card's macro may have no [nocombat])")
+	-- in combat: your own buffs on you, one per press; both are up, so the one that only goes on you first
+	wb.expect("in combat the key casts your buffs in turn", key:GetAttribute("macrotext"),
+		"/castsequence [@player] reset=combat Inner Fire, Power Word: Fortitude")
+	wb.expect("as a macro", key:GetAttribute("type"), "macro")
+	wb.combat(false)
+	wb.advance(1)
+	wb.expect("after the fight it is the group's buff again", key:GetAttribute("macrotext"), macro)
+	wb.expect("as a macro still", key:GetAttribute("type"), "macro")
+elseif m == "combatoff" or m == "combatnofire" then
+	-- no Inner Fire to cast (its card off, or not learned): the other buff alone, as a plain cast
+	if m == "combatoff" then wb.ns.db.innerFire = false end
+	wb.advance(1)
+	wb.combat(true)
+	wb.advance(2)
+	wb.expect("one buff: a plain cast on you", key:GetAttribute("macrotext"), "/cast [@player] Power Word: Fortitude")
+	wb.expect("as a macro", key:GetAttribute("type"), "macro")
+	wb.combat(false)
+	wb.advance(1)
+	wb.expect("after the fight it is the group's buff again", key:GetAttribute("macrotext"), macro)
+elseif m == "combatall" or m == "combatorder" then
+	wb.combat(true)
+	wb.advance(2)
+	if m == "combatall" then
+		-- all up: Inner Fire (only ever on you) first, then the cards' order; Shadow Protection is off
+		wb.expect("every buff that is turned on, on you", key:GetAttribute("macrotext"),
+			"/castsequence [@player] reset=combat Inner Fire, Power Word: Fortitude, Divine Spirit")
+	else
+		wb.expect("the buff that was missing before the fight comes first", key:GetAttribute("macrotext"),
+			"/castsequence [@player] reset=combat Divine Spirit, Inner Fire, Power Word: Fortitude")
+	end
+	wb.check(not key:GetAttribute("macrotext"):find("nocombat", 1, true), "nothing in it waits for the fight to end")
+	-- Shadowform lets you cast these on Forever: no form condition, so the key works in the form too
+	wb.check(not key:GetAttribute("macrotext"):find("form", 1, true), "and it works in Shadowform (no form condition)")
+elseif m == "combatnone" then
+	for _, k in ipairs({ "fortitude", "innerFire", "divineSpirit", "shadowProtection" }) do wb.ns.db[k] = false end
+	wb.advance(1)
+	wb.combat(true)
+	wb.advance(2)
+	wb.check(key:GetAttribute("type") ~= "macro", "every buff turned off: the key casts nothing in combat")
 	wb.combat(false)
 	wb.advance(1)
 	wb.expect("it works again after the fight", key:GetAttribute("type"), "macro")

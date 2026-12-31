@@ -1,6 +1,7 @@
 -- Self-buff cards (LibBound buff timers): Power Word: Fortitude, Inner Fire, Divine Spirit (trained at 30 on Forever)
 -- and Shadow Protection (off by default). The group version on you (Prayer of ...) counts. Click
 -- a card to cast (out of combat). Nothing shows while the spell isn't learned.
+-- In combat the buff key casts the ones turned on, on you, one per press (LibBound 97).
 local _, ns = ...
 if ns.disabled then return end
 local D = ns.DATA
@@ -11,15 +12,16 @@ local function BuffName(list, english) return ns.SpellName(list[1]) or english e
 local BUFFS = {
 	{ key = "fortitude", frame = "SpiritboundFortitudeFrame", label = "Power Word: Fortitude", short = "Fortitude", icon = 135987,
 		list = D.fortitude, group = D.prayerFortitude, groupName = "Prayer of Fortitude",
-		levels = D.levels.fortitude, groupLevels = D.levels.prayerFortitude,
+		levels = D.levels.fortitude, groupLevels = D.levels.prayerFortitude, duration = 3600, -- 1 hour on Forever
 		candles = { D.holyCandle, D.sacredCandle } }, -- per rank of the Prayer
-	{ key = "innerFire", frame = "SpiritboundInnerFireFrame", label = "Inner Fire", icon = 135926, list = D.innerFire },
+	{ key = "innerFire", frame = "SpiritboundInnerFireFrame", label = "Inner Fire", icon = 135926, list = D.innerFire,
+		duration = 600 }, -- 10 minutes, until the buff has been seen once (then its own duration)
 	{ key = "divineSpirit", frame = "SpiritboundDivineSpiritFrame", label = "Divine Spirit", short = "Spirit", icon = 135898,
 		list = D.divineSpirit, group = D.prayerSpirit, groupName = "Prayer of Spirit", candles = { D.sacredCandle },
-		levels = D.levels.divineSpirit, groupLevels = D.levels.prayerSpirit },
+		levels = D.levels.divineSpirit, groupLevels = D.levels.prayerSpirit, duration = 3600 },
 	{ key = "shadowProtection", frame = "SpiritboundShadowProtectionFrame", label = "Shadow Protection", short = "Shadow Protection", icon = 136121,
 		list = D.shadowProtection, group = D.prayerShadow, groupName = "Prayer of Shadow Protection",
-		candles = { D.sacredCandle }, levels = D.levels.shadowProtection, groupLevels = D.levels.prayerShadow },
+		candles = { D.sacredCandle }, levels = D.levels.shadowProtection, groupLevels = D.levels.prayerShadow, duration = 600 },
 }
 ns.BUFFS = BUFFS
 
@@ -36,8 +38,16 @@ for _, b in ipairs(BUFFS) do
 		cast = function() return Name(b.list) end,
 		explain = ns.Help[b.key],
 		goneText = "Missing: click to cast",
+		-- In a fight the game hides your buffs, and the buff key casts these on you (LibBound 97). A
+		-- cast then tells the card the buff is up; after the fight the real buffs are read again.
+		-- Inner Fire only goes on you, so any cast of it counts (castIDs). The others can go on someone
+		-- else: a cast of one counts only right after a press of the buff key in combat (keyIDs).
+		castIDs = not b.group and b.list or nil, keyIDs = b.group and b.list or nil, duration = b.duration,
 	})
 end
+
+-- In combat the buff key casts these on you (LibBound 97), in Shadowform too: on Forever the form
+-- lets you cast them and stays on (tried in game, 2026-12-31), so there is no form condition.
 
 local function Count(id)
 	local ok, n = pcall(C_Item.GetItemCount, id)
