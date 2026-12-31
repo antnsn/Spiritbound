@@ -22,7 +22,7 @@ Spiritbound watches four buffs on you:
 
 For each one:
 
-- **Running out.** With 2 minutes left, a message shows in the middle of the screen and in chat, for example `Power Word: Fortitude: 2 min left`, and a card appears with a countdown.
+- **Running out.** With 2 minutes left (you can change the time, see [Reminders](reminders.html)), a message shows in the middle of the screen and in chat, for example `Power Word: Fortitude: 2 min left`, and a card appears with a countdown.
 - **Gone.** When the buff is missing, the card shows **Missing: click to cast**, faded. Once, out of combat and while you are alive, a message says `Inner Fire is gone, rebuff`.
 - **Click to cast.** Out of combat, click the card and Spiritbound casts the highest rank you know on yourself.
 - **Group versions count.** A Prayer of Fortitude from another priest counts as Fortitude, so the card doesn't ask you to overwrite it. The same goes for Prayer of Spirit and Prayer of Shadow Protection.
@@ -42,7 +42,7 @@ These shots show the cards unlocked, with sample text, in the Blizzard skin.
 
 ## How to use it
 
-1. Play as usual. Nothing shows while all your buffs have more than 2 minutes left.
+1. Play as usual. Nothing shows while all your buffs have more than 2 minutes left (or the warning time you set).
 2. When a card shows, click it out of combat. Hover over it first if you want to see which spell it will cast.
 3. Want Shadow Protection watched too? Open `/spirit`, page **Buffs**, and tick **Show** under **Shadow Protection**.
 
@@ -58,7 +58,9 @@ In `/spirit`, page **Buffs**. Each buff has its own row with three switches:
 | Sound | Off | Plays the raid warning sound with the messages. |
 | When missing | On | Shows the **Missing: click to cast** card and the one-time "is gone, rebuff" message when the buff is gone. Off: you only get the warning and countdown before it runs out. For Shadow Protection it only matters once **Show** is on. |
 
-Under **Group buffs** on the same page:
+When each buff's reminder may show (always, only in a group, not in a raid) is on the page **Reminders**, and how early it warns on the page **Warning time**. See [Reminders](reminders.html).
+
+Back on the **Buffs** page, under **Group buffs**:
 
 | Setting | Default | What it does |
 | --- | --- | --- |
@@ -75,10 +77,13 @@ Under **Group buffs** on the same page:
 No. The game does not let addons cast for you in combat, so the click only works out of combat. The card stays visible, so you know what to do after the fight.
 
 **Can I change the 2 minutes?**
-Not for the priest buffs. The time is fixed at 2 minutes. Well-Rested and Well Fed have a slider (see [Well-Rested and Well Fed](well-rested-and-well-fed.html)).
+Yes: page **Warning time** has a slider per buff, from 30 seconds to 5 minutes. To get no warning at all for a buff, turn off its **Show** switch on the **Buffs** page.
+
+**I only want the reminders in a dungeon or raid.**
+Pick **Only in a group** for each buff on the **Reminders** page. While you are alone, that buff's card and warnings stay away; they come back when you join a party or raid.
 
 **I turned When missing off and now the card never shows for a missing buff.**
-That is what the switch does. With it off, the card only shows for the last 2 minutes of a buff. The [buff key](buff-key.html) also skips a missing buff then, since it casts what the cards ask for.
+That is what the switch does. With it off, the card only shows for the last 2 minutes of a buff (or the warning time you set). The [buff key](buff-key.html) also skips a missing buff then, since it casts what the cards ask for.
 
 **Right after login or a loading screen, nothing shows for a few seconds.**
 Spiritbound waits about 5 seconds after you enter the world, so it doesn't call a buff missing before the game has filled in your buffs.

@@ -15,6 +15,7 @@ Spell IDs come from Classic. If something doesn't work on Forever, tell us on Cu
 ## Buffs
 - **Power Word: Fortitude, Inner Fire, Divine Spirit** (level 30) and **Shadow Protection** (when you turn it on): a card when one is missing or about to run out. Click it to cast.
 - A **Prayer** from another priest counts, so you don't overwrite it.
+- Per buff: show it **always, only in a group, or not in a raid**, and **how early the warning comes**, from 30 seconds to 5 minutes.
 
 ![The buff cards, the reagents card and the group card](https://antnsn.github.io/Spiritbound/screenshots/cards.png)
 
@@ -34,6 +35,7 @@ Spell IDs come from Classic. If something doesn't work on Forever, tell us on Cu
 - **DoT timers** (DoTs page): your DoTs on the target as bars, drawn by the game so they keep running in dungeons, and every mob you DoT in a frame of its own with a timer per DoT, your target framed.
 - **Dismiss a card**: right-click it, and it stays away until the problem is fixed.
 - **Riding or in town**: buff cards can wait while you're mounted or in a city or inn (Skin page, off by default).
+- **Show when** (Reminders page): the same choice for Well-Rested, Well Fed and Camp Benefits.
 - **Buff key** (Extras page): out of combat, each press casts the next thing a card asks for, then Fortitude, Divine Spirit and Shadow Protection (when on) on the next group member in range who is missing them. In combat it casts your own buffs on you, one per press. When 3 or more in a party or raid group need a buff and you have the candle, it casts the Prayer version on the whole group.
 - **Who buffs the group** (Group page): take or release each Prayer, shared with the other priests in your group, whether they run Spiritbound, Buffy or Priestly. A buff someone else has is left to them.
 - **Well Rested and Well Fed**: a countdown before they run out, with a sound if you like.

@@ -38,10 +38,19 @@ local defaults = {
 	wfPoint = { "CENTER", "UIParent", "CENTER", 0, 260 },
 }
 -- one block of settings per buff card: <key>, <key>Minutes, Sound, Icon, Keep and its place
-for _, t in ipairs({ { "fortitude", -250, 200, true }, { "innerFire", -250, 140, true },
-	{ "divineSpirit", -250, 80, true }, { "shadowProtection", -250, 20, true } }) do
+local BUFF_CARDS = { { "fortitude", -250, 200, true }, { "innerFire", -250, 140, true },
+	{ "divineSpirit", -250, 80, true }, { "shadowProtection", -250, 20, true } }
+for _, t in ipairs(BUFF_CARDS) do
 	local kv = { Timer(t[1], t[2], t[3], t[4]) }
 	for i = 1, #kv, 2 do defaults[kv[i]] = kv[i + 1] end
+end
+-- a test build had a switch "Only in a group" (<key>Group): now LibBound's Show when (98)
+local function GroupSwitch(db)
+	for _, t in ipairs(BUFF_CARDS) do
+		local k = t[1] .. "Group"
+		if db[k] then db[t[1] .. "When"] = "group" end
+		db[k] = nil
+	end
 end
 defaults.shadowProtection = false -- only when you want it (shadow damage fights)
 
@@ -65,4 +74,5 @@ ns.disabled = Bound:NewAddon(addonName, ns, {
 	slash = { "/spirit", "/spiritbound" },
 	media = "Interface\\AddOns\\Spiritbound\\Media\\",
 	defaults = defaults,
+	migrate = GroupSwitch,
 })
