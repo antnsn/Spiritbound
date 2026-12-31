@@ -1,5 +1,5 @@
 --@moods: default short long saved clamp slider
--- "Warn with time left" per buff card (<key>Minutes, Warning time page): 30 s to 5 min, 2 min by default.
+-- "Warn with time left" per buff card (<key>Minutes, LibBound's Warning time page, 98): 30 s to 5 min, 2 min by default.
 -- A saved value stays; one outside the range moves to the nearest end.
 local T = dofile(wb.dir .. "/tests/_priest.lua")
 local m = wb.mood
@@ -45,17 +45,10 @@ elseif m == "clamp" then
 elseif m == "slider" then
 	wb.slash("/spirit")
 	for i, p in ipairs(ns.optionsState.pages) do if p.title == "Warning time" then ns.optionsState.Select(i) end end
-	local titles, sliders = 0, {}
+	local sliders = {}
 	for _, f in ipairs(wb.frames()) do
 		if f.__scripts and f.__scripts.OnValueChanged and f:IsVisible() then sliders[#sliders + 1] = f end
-		for _, r in ipairs(f.__regions or {}) do
-			if r.__text and r:IsVisible() and r.__text:find("^Warn with time left  ") then
-				titles = titles + 1
-				wb.check(r.__text:find("0.5-5 min", 1, true), "the range beside the label: 0.5-5 min")
-			end
-		end
 	end
-	wb.expect("a Warn with time left slider per buff card", titles, #ns.BUFFS)
 	-- the stand-in client's sliders keep no value: move the second card's (Inner Fire) through its script
 	wb.expect("the page's sliders are the four warning times", #sliders, #ns.BUFFS)
 	local inner = sliders[2]

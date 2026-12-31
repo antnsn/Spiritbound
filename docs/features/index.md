@@ -20,3 +20,4 @@ Spiritbound does a few small priest jobs for you. Each page below covers one of 
 - [Skins](skins.html): Spirit, classic Blizzard or flat, and the emblem that follows your spec.
 - [DoT timers](dots.html): your DoTs on the target with the time left, as bars.
 - [Stats](stats.html): the stats your spec gears for, in a panel beside the character sheet.
+- [Reminders](reminders.html): per buff, show its reminder always, only in a group, or not in a raid; and how early it warns.

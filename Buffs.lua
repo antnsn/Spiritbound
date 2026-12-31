@@ -1,7 +1,7 @@
 -- Self-buff cards (LibBound buff timers): Power Word: Fortitude, Inner Fire, Divine Spirit (trained at 30 on Forever)
 -- and Shadow Protection (off by default). The group version on you (Prayer of ...) counts. Click
--- a card to cast (out of combat). Nothing shows while the spell isn't learned, or (with a card's
--- "Only in a group" on) while you're in no party or raid.
+-- a card to cast (out of combat). Nothing shows while the spell isn't learned. When a card
+-- may show (alone, party, raid) and how early it warns: LibBound's Reminders page (98).
 -- In combat the buff key casts the ones turned on, on you, one per press (LibBound 97).
 local _, ns = ...
 if ns.disabled then return end
@@ -26,20 +26,6 @@ local BUFFS = {
 }
 ns.BUFFS = BUFFS
 
--- in a party or raid. An answer that can't be read counts as in one: the card then shows, as before
-local function InGroup()
-	local ok, g = pcall(IsInGroup)
-	if not ok or ns.IsSecret(g) then return true end
-	return g and true or false
-end
--- <key>Group ("Only in a group" on the Buffs page): no card, warning or buff-key cast for it alone
-local function Wanted(key) return not ns.db[key .. "Group"] or InGroup() end
-
--- joining or leaving a group: the cards with "Only in a group" come or go at once
-local roster = CreateFrame("Frame")
-pcall(roster.RegisterEvent, roster, "GROUP_ROSTER_UPDATE")
-roster:SetScript("OnEvent", function() if ns.UpdateBuffTimers then ns.UpdateBuffTimers() end end)
-
 for _, b in ipairs(BUFFS) do
 	ns.MakeBuffTimer({
 		key = b.key, point = b.key .. "Point", frameName = b.frame,
@@ -49,7 +35,8 @@ for _, b in ipairs(BUFFS) do
 			if b.group then n[#n + 1] = BuffName(b.group, b.groupName) end
 			return n
 		end,
-		active = function() return ns.BestRank(b.list) ~= nil and Wanted(b.key) end,
+		warnTime = { min = 0.5, max = 5, step = 0.5 }, -- 30 s to 5 min
+		active = function() return ns.BestRank(b.list) ~= nil end,
 		cast = function() return Name(b.list) end,
 		explain = ns.Help[b.key],
 		goneText = "Missing: click to cast",
@@ -76,6 +63,7 @@ for _, b in ipairs(BUFFS) do
 	if b.group then
 		-- slot: shared with other priests (Spiritbound, Buffy, Priestly): who buffs the group
 		ns.groupBuffs[#ns.groupBuffs + 1] = { list = b.list, short = b.short, icon = b.icon, levels = b.levels, slot = b.list[1],
+			key = b.key, -- its Show when choice (LibBound 98)
 			names = function() return { BuffName(b.list, b.label), BuffName(b.group, b.groupName) } end,
 			enabled = function() return ns.db[b.key] ~= false end,
 			prayer = function()

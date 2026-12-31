@@ -27,7 +27,6 @@ ns.DATA = {
 
 local function Timer(key, x, y, keep)
 	return key, true, key .. "Minutes", 2, key .. "Sound", false, key .. "Icon", true, key .. "Keep", keep,
-		key .. "Group", false, -- "Only in a group": no card or warning while you're alone (Buffs.lua)
 		key .. "Point", { "CENTER", "UIParent", "CENTER", x, y }
 end
 local defaults = {
@@ -38,22 +37,19 @@ local defaults = {
 	wrPoint = { "CENTER", "UIParent", "CENTER", 0, 320 },
 	wfPoint = { "CENTER", "UIParent", "CENTER", 0, 260 },
 }
--- one block of settings per buff card: <key>, <key>Minutes, Sound, Icon, Keep, Group and its place
+-- one block of settings per buff card: <key>, <key>Minutes, Sound, Icon, Keep and its place
 local BUFF_CARDS = { { "fortitude", -250, 200, true }, { "innerFire", -250, 140, true },
 	{ "divineSpirit", -250, 80, true }, { "shadowProtection", -250, 20, true } }
 for _, t in ipairs(BUFF_CARDS) do
 	local kv = { Timer(t[1], t[2], t[3], t[4]) }
 	for i = 1, #kv, 2 do defaults[kv[i]] = kv[i + 1] end
 end
--- "Warn with time left" on the Buffs page (<key>Minutes): 30 s to 5 min, in half minutes
-ns.WARN_TIME = { min = 0.5, max = 5, step = 0.5 }
--- a saved warning time stays; one outside the slider's range (set by hand) moves to its nearest end
-local function KeepWarnTimes(db)
-	local w = ns.WARN_TIME
+-- a test build had a switch "Only in a group" (<key>Group): now LibBound's Show when (98)
+local function GroupSwitch(db)
 	for _, t in ipairs(BUFF_CARDS) do
-		local k = t[1] .. "Minutes"
-		local v = tonumber(db[k]) or defaults[k]
-		db[k] = math.max(w.min, math.min(w.max, math.floor(v / w.step + 0.5) * w.step))
+		local k = t[1] .. "Group"
+		if db[k] then db[t[1] .. "When"] = "group" end
+		db[k] = nil
 	end
 end
 defaults.shadowProtection = false -- only when you want it (shadow damage fights)
@@ -78,5 +74,5 @@ ns.disabled = Bound:NewAddon(addonName, ns, {
 	slash = { "/spirit", "/spiritbound" },
 	media = "Interface\\AddOns\\Spiritbound\\Media\\",
 	defaults = defaults,
-	migrate = KeepWarnTimes,
+	migrate = GroupSwitch,
 })
