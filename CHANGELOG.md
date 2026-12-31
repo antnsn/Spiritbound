@@ -3,6 +3,8 @@
 ## Unreleased
 
 - **Buff key in combat.** In a fight the key did nothing. Now each press casts one of your own buffs on you: Inner Fire, Power Word: Fortitude, Divine Spirit and Shadow Protection (the ones with **Show** on). The buffs that were missing before the fight come first. A buff's card goes away when the cast lands. It works in Shadowform too. From LibBound 97.
+- **Only in a group** (Buffs page, a switch per buff): with it on, the card and warning for Power Word: Fortitude, Inner Fire, Divine Spirit or Shadow Protection only come while you're in a party or raid. Alone you hear nothing about that buff, and the buff key leaves it alone. Off by default. Well-Rested and Well Fed are not affected: they warn as before.
+- **Warn with time left** (new **Warning time** page): a slider per buff for how long before it runs out the warning and the countdown card come, from 30 seconds (0.5 min) to 5 minutes. It was fixed at 2 minutes, which is still the default. For no warning at all, turn off **Show** on the Buffs page.
 
 ## 0.4.0
 

@@ -15,6 +15,7 @@ Spell IDs come from Classic. If something doesn't work on Forever, tell us on Cu
 ## Buffs
 - **Power Word: Fortitude, Inner Fire, Divine Spirit** (level 30) and **Shadow Protection** (when you turn it on): a card when one is missing or about to run out. Click it to cast.
 - A **Prayer** from another priest counts, so you don't overwrite it.
+- Per buff: **Only in a group** (no reminders while you're alone) and **how early the warning comes**, from 30 seconds to 5 minutes.
 
 ![The buff cards, the reagents card and the group card](https://antnsn.github.io/Spiritbound/screenshots/cards.png)
 
