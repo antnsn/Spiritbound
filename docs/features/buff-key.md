@@ -7,7 +7,7 @@ description: One key that casts what a card asks for, then Fortitude, Divine Spi
 
 # Buff key
 
-Press one key, out of combat, and Spiritbound casts the next buff that is needed: first your own, then the group's.
+Press one key, out of combat, and Spiritbound casts the next buff that is needed: first your own, then the group's. In combat the same key casts your own buffs on you, one per press.
 
 ## What it does
 
@@ -27,6 +27,19 @@ Press one key, out of combat, and Spiritbound casts the next buff that is needed
 - It skips players who are offline, dead, not friendly, too far away or out of range of the spell.
 - Only the buffs you watch go to the group: a buff with **Show** off on the **Buffs** page is skipped. Shadow Protection starts off, so it is skipped until you turn it on. Divine Spirit is skipped until you have the talent.
 - When there is nothing to do, a press says `nothing to buff right now.` in chat.
+
+## In combat
+
+In a fight each press casts one of your own buffs on you: Inner Fire, Power Word: Fortitude, Divine Spirit, Shadow Protection. The group's buffs wait for the fight to end.
+
+- Each press casts **one** buff. The order is set before the fight: first the buffs that were missing or about to run out, then the rest.
+- The game hides your buffs from addons in combat and does not let an addon change a key then. So the key can't skip a buff you already have: it casts it again, for what it costs.
+- A cast the game refuses (not enough mana, or a stronger version already on you) is tried again on the next press; the key does not move on to the next buff.
+- After the last buff it starts again from the first. After the fight it starts from the first too.
+- A buff's card goes away when the key casts it, and comes back after the fight if the buff is not there.
+- A buff with **Show** off is left out.
+- It works in Shadowform too: on Forever the form lets you cast these buffs and stays on.
+- When all were up before the fight, Inner Fire comes first: its 20 charges are what a fight uses up.
 
 ## Sharing the buffs with other priests
 
@@ -68,7 +81,7 @@ Which buffs the key casts follows the **Show** switches on the **Buffs** page. S
 ## Good to know
 
 **Does it work in combat?**
-No. The game does not let addons pick targets for you in combat, so the key does nothing until combat ends. Buff before the pull.
+Only for your own buffs: see [In combat](#in-combat). The game does not let addons pick targets for you in combat, so the group is buffed before the pull.
 
 **Someone is missing Fortitude but the key says there is nothing to buff.**
 Common reasons: the player is out of range, or Spiritbound can't read their buffs. When some of a player's buffs are hidden from addons, Spiritbound counts that player as buffed rather than nag you.
