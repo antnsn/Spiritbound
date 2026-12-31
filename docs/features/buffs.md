@@ -40,6 +40,14 @@ The other three cards look the same:
 
 These shots show the cards unlocked, with sample text, in the Blizzard skin.
 
+## Shadowform
+
+If you have the Shadowform talent, a **Shadowform** card shows whenever you are not in the form, in combat too. Without the talent it never shows.
+
+- **Out of combat** it says **Missing: click to cast**: click it to go into the form. A click never takes you out of it.
+- **In combat** it says **Not in Shadowform**. The game doesn't let the card cast in a fight, so use your own Shadowform button.
+- The [buff key](buff-key.html) doesn't cast Shadowform.
+
 ## How to use it
 
 1. Play as usual. Nothing shows while all your buffs have more than 2 minutes left (or the warning time you set).
@@ -57,6 +65,8 @@ In `/spirit`, page **Buffs**. Each buff has its own row with three switches:
 | Show | On (Shadow Protection: off) | Watches this buff at all. Off means no card and no messages for it, and the [buff key](buff-key.html) doesn't cast it on the group either. |
 | Sound | Off | Plays the raid warning sound with the messages. |
 | When missing | On | Shows the **Missing: click to cast** card and the one-time "is gone, rebuff" message when the buff is gone. Off: you only get the warning and countdown before it runs out. For Shadow Protection it only matters once **Show** is on. |
+
+Under **Shadowform** there is one switch, **Show when you know it and are not in it** (on by default).
 
 When each buff's reminder may show (always, only in a group, not in a raid) is on the page **Reminders**, and how early it warns on the page **Warning time**. See [Reminders](reminders.html).
 

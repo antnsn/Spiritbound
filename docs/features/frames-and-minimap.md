@@ -13,7 +13,7 @@ Put every Spiritbound frame exactly where you want it, and open the options from
 
 ### Moving and resizing frames
 
-- Spiritbound has seven frames: the four [buff cards](buffs.html), the [reagents card](reagents.html), and the [Well-Rested and Well Fed](well-rested-and-well-fed.html) cards.
+- Spiritbound has these frames: the four [buff cards](buffs.html), the [Shadowform card](buffs.html#shadowform), the [reagents card](reagents.html), and the [Well-Rested and Well Fed](well-rested-and-well-fed.html) cards.
 - Unlocking shows **every** frame, with sample content, so you can place frames that are normally hidden.
 - Drag a frame to move it. Frames snap to a grid around the center of your screen. Hold **Shift** while dragging to place a frame freely.
 - Scroll the **mouse wheel** over a frame to make it bigger or smaller (50% to 250%).

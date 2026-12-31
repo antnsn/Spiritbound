@@ -15,6 +15,7 @@ Core.lua
 Skin.lua
 Help.lua
 Buffs.lua
+Shadowform.lua
 Reagents.lua
 Dispel.lua
 Dots.lua

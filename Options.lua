@@ -12,14 +12,14 @@ local function BuffPage(UI)
 		UI.DBToggle(p, 0, p.y, third, b.key, "Show")
 		UI.DBToggle(p, third, p.y, third, b.key .. "Sound", "Sound")
 		UI.DBToggle(p, third * 2, p.y, third, b.key .. "Keep", "When missing", nil, function() ns.UpdateBuffTimers() end)
-		p:Add(34)
+		p:Add(31)
 	end
-	p:Add(UI.Note(p, p.y, "Divine Spirit is trained at level 30; Shadow Protection is off until you turn it on."))
+	p:Add(UI.Section(p, p.y - 2, "Shadowform") + 2)
+	UI.DBToggle(p, 0, p.y, W, "shadowform", "Show when you know it and are not in it")
+	p:Add(31)
 	p:Add(UI.Section(p, p.y - 2, "Group buffs") + 2)
-	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "groupCard", "A card with who in the group lacks a buff",
-		"Out of combat. Its tooltip names them.")) + 6)
-	p:Add(select(2, UI.Slider(p, p.y, "Buff key: a Prayer when this many in a group need it", "prayerMin", 0, 5, 1, "")) + 8)
-	p:Add(UI.Note(p, p.y, "The Prayer uses a candle; without one, or at 0, the key casts the single buffs."))
+	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "groupCard", "A card with who in the group lacks a buff")) + 6)
+	p:Add(select(2, UI.Slider(p, p.y, "Buff key: a Prayer when this many in a group need it (0: never)", "prayerMin", 0, 5, 1, "")) + 8)
 end
 
 local function ReagentPage(UI)

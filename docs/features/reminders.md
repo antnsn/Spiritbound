@@ -17,7 +17,7 @@ Some buffs you only care about in a group, others not in a raid, where someone e
 | Only in a group | No | Yes | Yes |
 | Hide in raid | Yes | Yes | No |
 
-The rows: **Power Word: Fortitude**, **Inner Fire**, **Divine Spirit**, **Shadow Protection**, **Well-Rested**, **Well Fed**, **Camp Benefits**.
+The rows: **Power Word: Fortitude**, **Inner Fire**, **Divine Spirit**, **Shadow Protection**, **Shadowform**, **Well-Rested**, **Well Fed**, **Camp Benefits**.
 
 While a reminder may not show, it is quiet: no card, no warning, and the [buff key](buff-key.html) doesn't cast it, in a fight neither. It comes back the moment you join or leave a group, or the party becomes a raid.
 
