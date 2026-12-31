@@ -1,16 +1,16 @@
---@moods: self group groupbuffed far dead shadowoff nothing bind combat combatoff combatnofire combatall combatorder combatnone unreadable low
+--@moods: self group groupbuffed far dead shadowoff nothing bind combat combatoff combatnofire combatall combatorder combatnone unreadable low shadowform
 -- the buff key (LibBound): each press casts the next thing needed: the top card's spell (your own
 -- buffs), else a group buff on the next party member in range who is missing it
 local T = dofile(wb.dir .. "/tests/_priest.lua")
 local m = wb.mood
 local ALL = { 1243, 588, 14752, 976 } -- Fortitude, Inner Fire, Divine Spirit, Shadow Protection (off by default)
 T.priest(m == "low" and { 1243, 1244, 1245, 2791, 10937, 10938, 588 } or m == "combatnofire" and { 1243 }
-	or (m == "combatall" or m == "combatorder") and ALL
+	or (m == "combatall" or m == "combatorder" or m == "shadowform") and ALL
 	or { 1243, 588 }) -- Fortitude (all ranks for "low"), Inner Fire (not yet for "combatnofire")
 local s = wb.state
 local function aura(name) return { name = name, spellId = 1, duration = 1800, expirationTime = 9999999, sourceUnit = "player" } end
 if m == "combatnofire" then s.auras.player = { aura("Power Word: Fortitude") }
-elseif m == "combatall" then s.auras.player = { aura("Power Word: Fortitude"), aura("Inner Fire"), aura("Divine Spirit") }
+elseif m == "combatall" or m == "shadowform" then s.auras.player = { aura("Power Word: Fortitude"), aura("Inner Fire"), aura("Divine Spirit") }
 elseif m == "combatorder" then s.auras.player = { aura("Power Word: Fortitude"), aura("Inner Fire") } -- no Divine Spirit
 elseif m ~= "self" then s.auras.player = { aura("Power Word: Fortitude"), aura("Inner Fire") } end
 wb.login()
@@ -91,6 +91,30 @@ elseif m == "combatall" or m == "combatorder" then
 	wb.check(not key:GetAttribute("macrotext"):find("nocombat", 1, true), "nothing in it waits for the fight to end")
 	-- Shadowform lets you cast these on Forever: no form condition, so the key works in the form too
 	wb.check(not key:GetAttribute("macrotext"):find("form", 1, true), "and it works in Shadowform (no form condition)")
+elseif m == "shadowform" then
+	-- pressed for real, in Shadowform and in combat: the buffs land and the form stays, one per press.
+	-- With a [noform] condition (LibBound 97 before the owner tried it) not one of these would be cast
+	wb.form(1)
+	wb.advance(1)
+	wb.combat(true)
+	wb.advance(1)
+	wb.expect("in the form", G.GetShapeshiftForm(), 1)
+	wb.expect("1st press", wb.press(key), "Inner Fire")
+	wb.advance(2)
+	s.refuse["Power Word: Fortitude"] = true -- no mana
+	wb.expect("a press the game refuses casts nothing", wb.press(key), nil)
+	s.refuse["Power Word: Fortitude"] = nil
+	wb.expect("2nd press: the refused one is not skipped", wb.press(key), "Power Word: Fortitude")
+	wb.advance(2)
+	wb.expect("3rd press", wb.press(key), "Divine Spirit")
+	wb.advance(2)
+	wb.expect("then from the start", wb.press(key), "Inner Fire")
+	for _, c in ipairs(wb.casts) do wb.expect(c.spell .. " goes on you", c.unit, "player") end
+	wb.expect("still in Shadowform", G.GetShapeshiftForm(), 1)
+	wb.combat(false)
+	wb.advance(1)
+	wb.combat(true)
+	wb.expect("the next fight starts at the first again", wb.press(key), "Inner Fire")
 elseif m == "combatnone" then
 	for _, k in ipairs({ "fortitude", "innerFire", "divineSpirit", "shadowProtection" }) do wb.ns.db[k] = false end
 	wb.advance(1)
